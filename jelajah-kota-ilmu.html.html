@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelajah Kota Ilmu – Name of Animal</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f6ef;--ink:#12343b;--card:#ffffff;--line:#b9dccb;--accent:#ffb703;--ok:#2a9d5c;--bad:#e5484d;--map1:#cdeedd;--map2:#f4fbe6;--road:#ffffff;--river:#8fd3f4;--c1:#f4fbe0;--c2:#e6f7f1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2227;--ink:#e6f4ee;--card:#173a41;--line:#2b5760;--map1:#14363c;--map2:#1a4249;--road:#2f6069;--river:#1f6c8a;--c1:#173a41;--c2:#143036}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:10px;padding:10px;-webkit-tap-highlight-color:transparent;user-select:none}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font:800 clamp(1.5rem,4vw,2.6rem)/1 "Baloo 2",system-ui,sans-serif;margin:0;flex:1;min-width:220px}
+h1 small{display:block;font:600 clamp(.8rem,1.8vw,1.05rem)/1.3 "Plus Jakarta Sans",sans-serif;opacity:.75}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:8px 20px;font:800 clamp(1.1rem,2.6vw,1.7rem) "Baloo 2",sans-serif;min-height:56px;display:flex;align-items:center;gap:8px}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#3a2800;border:0;border-radius:18px;min-height:56px;padding:8px 22px;font:800 clamp(1.05rem,2.4vw,1.5rem) "Baloo 2",sans-serif;box-shadow:0 5px 0 #c98a00}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c98a00}
+:focus-visible{outline:4px solid #1f78ff;outline-offset:3px}
+main{flex:1;min-height:0;position:relative}
+#map,#quiz,#result{position:absolute;inset:0;border-radius:28px}
+#map{background:radial-gradient(circle at 20% 30%,var(--map2),var(--map1));border:4px solid var(--line);overflow:hidden}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 18px;font-weight:600;font-size:clamp(.85rem,1.8vw,1.1rem);text-align:center;z-index:2;width:max-content;max-width:92%}
+.zone{position:absolute;transform:translate(-50%,-50%);width:clamp(140px,22vw,230px);min-height:clamp(112px,20vh,160px);background:var(--card);border:4px solid var(--zc);border-radius:26px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 7px 0 var(--zc);z-index:1}
+.zone:active{transform:translate(-50%,-46%);box-shadow:0 2px 0 var(--zc)}
+.zone .ic{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1}
+.zone b{font:800 clamp(1.05rem,2.3vw,1.5rem)/1.1 "Baloo 2",sans-serif}
+.zone span{font-size:clamp(.75rem,1.6vw,1rem);opacity:.8}
+.zone .st{font-size:clamp(1rem,2.2vw,1.4rem);letter-spacing:2px}
+.zone.done{background:var(--c1)}
+#quiz,#result{background:linear-gradient(160deg,var(--c1),var(--c2));border:4px solid var(--line);padding:clamp(10px,2vw,24px);display:none;flex-direction:column;gap:clamp(8px,1.6vh,18px)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.qbox{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.big{font-size:clamp(4rem,17vh,9rem);line-height:1}
+.qt{font:800 clamp(1.4rem,3.6vw,2.6rem)/1.15 "Baloo 2",sans-serif}
+.qi{font:800 clamp(2.6rem,8vh,4.5rem)/1 "Baloo 2",sans-serif}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vw,18px)}
+.opt{min-height:clamp(70px,14vh,120px);background:var(--card);border:4px solid var(--line);border-radius:22px;font:800 clamp(1.4rem,3.8vw,2.6rem) "Baloo 2",sans-serif;text-transform:capitalize;box-shadow:0 6px 0 var(--line)}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 6px 0 #1b7143}
+.opt.no{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 6px 0 #a82a2e}
+.fb{min-height:2.2em;text-align:center;font:800 clamp(1.1rem,2.6vw,1.8rem) "Baloo 2",sans-serif}
+#result{align-items:center;justify-content:center;text-align:center}
+#result h2{font:800 clamp(1.8rem,5vw,3.4rem)/1.1 "Baloo 2",sans-serif;margin:0}
+#result p{font-size:clamp(1rem,2.4vw,1.5rem);margin:0;max-width:34ch}
+.stars{font-size:clamp(2.6rem,9vw,5rem)}
+.credit{text-align:center;padding:14px 12px;border-radius:20px;background:linear-gradient(90deg,var(--c1),var(--c2));border:2px solid var(--line);font-weight:600;font-size:clamp(.85rem,1.8vw,1.1rem)}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.zone{width:42vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏙️ Jelajah Kota Ilmu<small>Materi Bahasa Inggris: Name of Animal</small></h1>
+  <div class="pill">⭐ Skor: <span id="score">0</span></div>
+  <button class="btn" id="fs" aria-label="Layar penuh">⛶ Layar Penuh</button>
+</header>
+<main>
+  <section id="map" aria-label="Peta kota"></section>
+  <section id="quiz" aria-live="polite"></section>
+  <section id="result"></section>
+</main>
+<footer class="credit">Created by Joko W © GMES English Jogja</footer>
+
+<script>
+var D=[
+{n:"Farm Village",id:"Desa Ternak",c:"#6cbf3f",x:20,y:72,e:"🚜",a:[["🐄","cow","sapi"],["🐖","pig","babi"],["🐑","sheep","domba"],["🐓","chicken","ayam"],["🐐","goat","kambing"]]},
+{n:"Jungle Park",id:"Taman Rimba",c:"#e08a1e",x:20,y:30,e:"🌴",a:[["🦁","lion","singa"],["🐘","elephant","gajah"],["🐒","monkey","monyet"],["🐅","tiger","harimau"],["🦒","giraffe","jerapah"]]},
+{n:"Ocean Harbor",id:"Pelabuhan Laut",c:"#1f9bd1",x:80,y:72,e:"⚓",a:[["🐢","turtle","kura-kura"],["🦀","crab","kepiting"],["🐙","octopus","gurita"],["🐋","whale","paus"],["🐬","dolphin","lumba-lumba"]]},
+{n:"Sky Tower",id:"Menara Langit",c:"#8a63d2",x:50,y:48,e:"🗼",a:[["🦅","eagle","elang"],["🦆","duck","bebek"],["🦉","owl","burung hantu"],["🦋","butterfly","kupu-kupu"],["🐦","bird","burung"]]},
+{n:"Pet Street",id:"Jalan Hewan Peliharaan",c:"#e0527a",x:80,y:30,e:"🏡",a:[["🐱","cat","kucing"],["🐶","dog","anjing"],["🐰","rabbit","kelinci"],["🐹","hamster","hamster"],["🐴","horse","kuda"]]}
+];
+var ALL=D.flatMap(function(d){return d.a.map(function(a){return a[1]})});
+var $=function(i){return document.getElementById(i)};
+var score=0,res={},cur=-1,qi=0,got=0,lock=false,ac=null;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type="triangle";o.frequency.value=ok?740:200;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.35);if(ok){o.frequency.setValueAtTime(980,ac.currentTime+.15)}}catch(e){}}
+function show(w){["map","quiz","result"].forEach(function(k){$(k).style.display=(k===w)?(k==="map"?"block":"flex"):"none"})}
+
+function drawMap(){
+  var h='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+  '<path d="M0 88 C 20 80, 35 96, 55 86 S 90 92, 100 82 L100 100 L0 100Z" fill="var(--river)" opacity=".7"/>';
+  D.forEach(function(d){h+='<line x1="50" y1="48" x2="'+d.x+'" y2="'+d.y+'" stroke="var(--road)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'});
+  h+='<circle cx="50" cy="48" r="9" fill="var(--road)"/></svg>';
+  h+='<div class="hint">Pilih satu tempat untuk memulai misi 🗺️</div>';
+  D.forEach(function(d,i){
+    var r=res[i],st=r===undefined?"☆☆☆☆☆":"★".repeat(r)+"☆".repeat(5-r);
+    h+='<button class="zone'+(r!==undefined?' done':'')+'" style="left:'+d.x+'%;top:'+d.y+'%;--zc:'+d.c+'" data-i="'+i+'">'+
+    '<div class="ic">'+d.e+'</div><b>'+d.n+'</b><span>Misi '+(i+1)+' · '+d.id+'</span><div class="st">'+st+'</div></button>';
+  });
+  $("map").innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll(".zone"),function(b){b.onclick=function(){start(+b.dataset.i)}});
+  show("map");
+}
+
+function start(i){cur=i;qi=0;got=0;ask()}
+function ask(){
+  var d=D[cur],q=d.a[qi],mode=qi%2,n=cur*5+qi+1;
+  lock=false;
+  var o=shuffle([q[1]].concat(shuffle(ALL.filter(function(x){return x!==q[1]})).slice(0,3)));
+  var body=mode===0?'<div class="big">'+q[0]+'</div><div class="qt">What animal is this?</div>'
+    :'<div class="qi">“'+q[2]+'”</div><div class="qt">Apa bahasa Inggrisnya?</div>';
+  $("quiz").innerHTML='<div class="qtop"><div class="pill">'+d.e+' '+d.n+'</div><div class="pill">Soal '+n+' / 25</div></div>'+
+  '<div class="bar"><i style="width:'+(qi/5*100)+'%"></i></div><div class="qbox">'+body+'</div><div class="fb" id="fb"></div><div class="opts">'+
+  o.map(function(x){return '<button class="opt" data-a="'+x+'">'+x+'</button>'}).join("")+'</div>';
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){pick(b,q)}});
+  show("quiz");
+}
+function pick(b,q){
+  if(lock)return;lock=true;
+  var ok=b.dataset.a===q[1];
+  b.classList.add(ok?"ok":"no");
+  if(ok){score+=10;got++;$("score").textContent=score;$("fb").textContent="🎉 Benar! +10 poin"}
+  else{$("fb").textContent="Jawaban yang benar: "+q[1]+" "+q[0];Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(x){if(x.dataset.a===q[1])x.classList.add("ok")})}
+  beep(ok);
+  setTimeout(function(){qi++;if(qi<5)ask();else finish()},ok?1100:1900);
+}
+function finish(){
+  res[cur]=got;
+  var all=Object.keys(res).length===5,tot=0;for(var k in res)tot+=res[k];
+  var msg=got===5?"Sempurna! Kamu hebat!":got>=3?"Bagus sekali!":"Ayo coba lagi, kamu pasti bisa!";
+  var h='<div class="stars">'+"★".repeat(got)+"☆".repeat(5-got)+'</div><h2>Misi '+D[cur].n+' selesai!</h2><p>'+got+' dari 5 jawaban benar. '+msg+'</p><p><b>Skor total: '+score+'</b></p>';
+  if(all){h='<div class="stars">🏆</div><h2>Kota Ilmu Terjelajahi!</h2><p>Kamu menjawab '+tot+' dari 25 soal dengan benar.</p><p><b>Skor akhir: '+score+' / 250</b></p>'+
+    '<button class="btn" id="again">🔄 Main Lagi</button><button class="btn" id="back">🗺️ Lihat Peta</button>'}
+  else h+='<button class="btn" id="back">🗺️ Kembali ke Peta</button><button class="btn" id="retry">↻ Ulangi Misi</button>';
+  $("result").innerHTML=h;show("result");
+  $("back").onclick=drawMap;
+  if($("retry"))$("retry").onclick=function(){score-=got*10;$("score").textContent=score;start(cur)};
+  if($("again"))$("again").onclick=function(){score=0;res={};$("score").textContent=0;drawMap()};
+}
+
+$("fs").onclick=function(){
+  try{
+    var el=document.documentElement,on=document.fullscreenElement||document.webkitFullscreenElement;
+    if(!on){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}
+    else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  }catch(e){}
+};
+document.addEventListener("fullscreenchange",function(){$("fs").textContent=document.fullscreenElement?"✕ Keluar Layar Penuh":"⛶ Layar Penuh"});
+drawMap();
+</script>
+</body>
+</html>
